@@ -82,10 +82,10 @@ public class flower extends Thread {
             curHeight = curHeight - GROW_SPEED;
             panel.repaint();
             try {
-                sleep (1000);
+                sleep (15);
             }
             catch (InterruptedException e){}
-            System.out.println("loop");
+            
         }
 
         this.isBudded = true;
