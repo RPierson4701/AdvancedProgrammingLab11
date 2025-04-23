@@ -34,8 +34,8 @@ public class flower extends Thread {
         this.isBudded = false;
         this.isDead = false;
         this.isBrown = false;
-        this.startHeight = panel.getHeight() - 30;
-        this.curHeight = startHeight;
+        this.startHeight = panel.getHeight();
+        this.curHeight = -30;
         this.turnedBrown = false;
     }
 
@@ -44,10 +44,11 @@ public class flower extends Thread {
         if (!isDead){
             if (isBudded && !isBrown){
                 g.setColor(curStemColor);
-                g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
+                g.fillRect((int) xValue, (int) panel.getHeight(), width, (int) curHeight);
                 g.setColor(curFlowerColor);
-                g.fillOval((int) xValue - 10, (int) curHeight - 20, diameter/2, diameter/2);
+                g.fillOval((int) (xValue - 11), (int) (panel.getHeight() + curHeight - (diameter/2) + 7), diameter / 2, diameter / 2);
             }
+        
             //Turning brown
             else if (isBrown){
 
@@ -82,7 +83,7 @@ public class flower extends Thread {
             curHeight = curHeight - GROW_SPEED;
             panel.repaint();
             try {
-                sleep (1000);
+                sleep (15);
             }
             catch (InterruptedException e){
 
