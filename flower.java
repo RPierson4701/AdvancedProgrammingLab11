@@ -50,7 +50,7 @@ public class flower extends Thread {
             }
             //Turning brown
             else if (isBrown){
-                
+
             }
             //Just for the stem
             else {
@@ -80,17 +80,18 @@ public class flower extends Thread {
         
         while (pressed){
             curHeight = curHeight + GROW_SPEED;
+            panel.repaint();
         }
 
         this.isBudded = true;
+        panel.repaint();
 
-
-        int wiltTimer = ran.nextInt(16, 31)
         try {
-            sleep(wiltTimer);
+            sleep(brownTime);
         }
         catch (InterruptedException e){}
         isBrown = true;
+        panel.repaint();
 
         if (turnedBrown){
             try{
@@ -99,7 +100,10 @@ public class flower extends Thread {
             catch (InterruptedException e){
             }
             isDead = true;
+            panel.repaint();
         }
+
+        panel.repaint();
 
     }
 

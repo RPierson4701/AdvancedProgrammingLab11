@@ -53,7 +53,7 @@ public class Garden extends MouseAdapter implements Runnable {
 			}
 		};
 		frame.add(panel);
-
+		panel.addMouseListener(this);
 		// display the window we've created
 		frame.pack();
 		frame.setVisible(true);
@@ -62,7 +62,7 @@ public class Garden extends MouseAdapter implements Runnable {
 
 	@Override
 	public void mousePressed(MouseEvent e){
-
+		System.out.println("press found");
 		flower newFlower = new flower(panel, e.getPoint().x);
 		list.add(newFlower);
 		newFlower.setPressed(true);
