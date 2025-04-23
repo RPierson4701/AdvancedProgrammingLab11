@@ -11,6 +11,7 @@ public class flower extends Thread {
     final static int width = 20;
     final static int diameter = 80;
     final static int DEAD_TIME = 2000;
+    final static int GROW_SPEED = 10;
 
     private Component panel;
     private double xValue;
@@ -21,6 +22,8 @@ public class flower extends Thread {
     private Color curStemColor;
     private double curHeight;
     private double startHeight;
+    private boolean turnedBrown;
+    private boolean pressed;
 
 
     public flower(Component panel, double location){
@@ -33,6 +36,7 @@ public class flower extends Thread {
         this.isBrown = false;
         this.startHeight = panel.getSize().getHeight() - 30;
         this.curHeight = startHeight;
+        this.turnedBrown = false;
     }
 
     public void paint(Graphics g){
@@ -40,18 +44,18 @@ public class flower extends Thread {
         if (!isDead){
             if (isBudded && !isBrown){
                 g.setColor(curStemColor);
-                g.drawRect((int) xValue, (int) startHeight, width, (int) curHeight);
+                g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
                 g.setColor(curFlowerColor);
-                g.drawOval((int) xValue, (int) curHeight, diameter/2, diameter/2);
+                g.fillOval((int) xValue, (int) curHeight, diameter/2, diameter/2);
             }
             //Turning brown
-            //else if (isBrown){
-
-            //}
+            else if (isBrown){
+                
+            }
             //Just for the stem
             else {
                 g.setColor(curStemColor);
-                g.drawRect((int) xValue, (int) startHeight, width, (int) curHeight);
+                g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
             }
 
         }
@@ -74,8 +78,33 @@ public class flower extends Thread {
         Random ran = new Random();
         int brownTime = ran.nextInt(15000, 30000);
         
+        while (pressed){
+            curHeight = curHeight + GROW_SPEED;
+        }
+
+        this.isBudded = true;
 
 
+        int wiltTimer = ran.nextInt(16, 31)
+        try {
+            sleep(wiltTimer);
+        }
+        catch (InterruptedException e){}
+        isBrown = true;
+
+        if (turnedBrown){
+            try{
+                sleep(DEAD_TIME);
+            }
+            catch (InterruptedException e){
+            }
+            isDead = true;
+        }
+
+    }
+
+    public void setPressed(boolean pressed){
+        this.pressed = pressed;
     }
 
     private Color getRanColor(){

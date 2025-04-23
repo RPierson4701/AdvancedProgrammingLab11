@@ -65,7 +65,13 @@ public class Garden extends MouseAdapter implements Runnable {
 
 		flower newFlower = new flower(panel, e.getPoint().x);
 		list.add(newFlower);
+		newFlower.setPressed(true);
 		newFlower.start();
+	}
+
+	@Override
+	public void mouseReleased(MouseEvent e){
+		list.get(list.size() - 1).setPressed(false);
 	}
 
     public static void main(String args[]) {
