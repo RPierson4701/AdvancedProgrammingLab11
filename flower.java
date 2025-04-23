@@ -40,7 +40,11 @@ public class flower extends Thread {
     }
 
     public void paint(Graphics g){
-        
+        if(isDead){
+            System.out.println("Flower is dead");
+        }
+
+
         if (!isDead){
             //Stem Growing
             g.setColor(curStemColor);
