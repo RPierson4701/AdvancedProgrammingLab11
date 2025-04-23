@@ -74,8 +74,7 @@ public class flower extends Thread {
     public void run(){
         Random ran = new Random();
         int brownTime = ran.nextInt(15000, 30000);
-        
-        panel.repaint();
+
         while (pressed){
             curHeight = curHeight - GROW_SPEED;
             panel.repaint();
