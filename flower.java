@@ -42,9 +42,12 @@ public class flower extends Thread {
     public void paint(Graphics g){
         
         if (!isDead){
+            //Stem Growing
+            g.setColor(curStemColor);
+            g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
+
+            //Flower Growing
             if (isBudded && !isBrown){
-                g.setColor(curStemColor);
-                g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
                 g.setColor(curFlowerColor);
                 g.fillOval((int) xValue - 10, (int) curHeight - 20, diameter/2, diameter/2);
             }
@@ -52,12 +55,6 @@ public class flower extends Thread {
             else if (isBrown){
 
             }
-            //Just for the stem
-            else {
-                g.setColor(curStemColor);
-                g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
-            }
-
         }
         
     }
@@ -78,15 +75,14 @@ public class flower extends Thread {
         Random ran = new Random();
         int brownTime = ran.nextInt(15000, 30000);
         
+        panel.repaint();
         while (pressed){
             curHeight = curHeight - GROW_SPEED;
             panel.repaint();
             try {
-                sleep (1000);
+                sleep (20);
             }
-            catch (InterruptedException e){
-
-            }
+            catch (InterruptedException e){}
             System.out.println("loop");
         }
 
