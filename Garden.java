@@ -1,7 +1,12 @@
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+
 
 
 /**
@@ -12,9 +17,10 @@ import javax.swing.JPanel;
  */
 
 
-public class Garden implements Runnable {
+public class Garden extends MouseAdapter implements Runnable {
 
     private JPanel panel;
+	private ArrayList<flower> list = new ArrayList<>();
 
     @Override
     public void run() {
@@ -32,6 +38,17 @@ public class Garden implements Runnable {
 				// first, we should call the paintComponent method we are
 				// overriding in JPanel
 				super.paintComponent(g);
+				int i = 0;
+				while (i < list.size()){
+					flower f = list.get(i);
+					if (f.isDead()){
+						list.remove(i);
+					}
+					else {
+						f.paint(g);
+						i++;
+					}
+				}
 
 			}
 		};
@@ -42,6 +59,14 @@ public class Garden implements Runnable {
 		frame.setVisible(true);
 
     }
+
+	@Override
+	public void mousePressed(MouseEvent e){
+
+		flower newFlower = new flower(panel, e.getPoint().x);
+		list.add(newFlower);
+		newFlower.start();
+	}
 
     public static void main(String args[]) {
 

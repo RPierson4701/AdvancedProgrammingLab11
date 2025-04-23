@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.Graphics.*;
+import java.util.Random;
 
 /**
  * @author R.Pierson, C. Fisher, B. Antoniuk
@@ -7,11 +9,8 @@ import java.awt.*;
 
 public class flower extends Thread {
     final static int width = 20;
-    final static int startHeight = 30;
     final static int diameter = 80;
-
-    Color brown = Color.brown;
-
+    final static int DEAD_TIME = 2000;
 
     private Component panel;
     private double xValue;
@@ -20,6 +19,8 @@ public class flower extends Thread {
     private boolean isDead;
     private Color curFlowerColor;
     private Color curStemColor;
+    private double curHeight;
+    private double startHeight;
 
 
     public flower(Component panel, double location){
@@ -30,18 +31,27 @@ public class flower extends Thread {
         this.isBudded = false;
         this.isDead = false;
         this.isBrown = false;
+        this.startHeight = panel.getSize().getHeight() - 30;
+        this.curHeight = startHeight;
     }
 
     public void paint(Graphics g){
+        
         if (!isDead){
             if (isBudded && !isBrown){
-
+                g.setColor(curStemColor);
+                g.drawRect((int) xValue, (int) startHeight, width, (int) curHeight);
+                g.setColor(curFlowerColor);
+                g.drawOval((int) xValue, (int) curHeight, diameter/2, diameter/2);
             }
-            else if (isBrown){
+            //Turning brown
+            //else if (isBrown){
 
-            }
+            //}
+            //Just for the stem
             else {
-
+                g.setColor(curStemColor);
+                g.drawRect((int) xValue, (int) startHeight, width, (int) curHeight);
             }
 
         }
@@ -60,7 +70,13 @@ public class flower extends Thread {
         return isDead;
     }
 
-    
+    public void run(){
+        Random ran = new Random();
+        int brownTime = ran.nextInt(15000, 30000);
+        
+
+
+    }
 
     private Color getRanColor(){
         Random ran = new Random();
