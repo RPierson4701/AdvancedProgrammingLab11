@@ -46,7 +46,7 @@ public class flower extends Thread {
         if (!isDead){
             //Stem Growing
             g.setColor(curStemColor);
-            g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
+            g.fillRect((int) xValue, (int) panel.getHeight(), width, (int) curHeight);
 
             //Flower Growing
             if (isBudded && !isBrown){
