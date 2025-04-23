@@ -70,7 +70,8 @@ public class Garden extends MouseAdapter implements Runnable {
 
 	@Override
 	public void mouseReleased(MouseEvent e){
-		list.get(list.size() - 1).setPressed(false);
+		flower lastFlower = list.get(list.size() - 1);
+    	lastFlower.setPressed(false);
 	}
 
     public static void main(String args[]) {

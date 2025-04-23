@@ -24,6 +24,7 @@ public class flower extends Thread {
     private double startHeight;
     private boolean turnedBrown;
     private boolean pressed;
+    
 
 
     public flower(Component panel, double location){
@@ -37,13 +38,10 @@ public class flower extends Thread {
         this.startHeight = panel.getHeight();
         this.curHeight = -30;
         this.turnedBrown = false;
+        
     }
 
     public void paint(Graphics g){
-        if(isDead){
-            System.out.println("Flower is dead");
-        }
-
 
         if (!isDead){
             //Stem Growing
@@ -52,17 +50,17 @@ public class flower extends Thread {
 
             //Flower Growing
             if (isBudded && !isBrown){
-                g.setColor(curStemColor);
-                g.fillRect((int) xValue, (int) panel.getHeight(), width, (int) curHeight);
                 g.setColor(curFlowerColor);
                 g.fillOval((int) (xValue - 11), (int) (panel.getHeight() + curHeight - (diameter/2) + 7), diameter / 2, diameter / 2);
             }
         
             //Turning brown
             else if (isBrown){
-
+                g.setColor(new Color(102, 51, 0));
+                g.fillOval((int) (xValue - 11), (int) (panel.getHeight() + curHeight - (diameter/2) + 7), diameter / 2, diameter / 2);
             }
         }
+        
         
     }
 
@@ -88,7 +86,9 @@ public class flower extends Thread {
             try {
                 sleep (15);
             }
-            catch (InterruptedException e){}
+            catch (InterruptedException e){
+                e.printStackTrace();
+            }
             
         }
 
@@ -100,6 +100,7 @@ public class flower extends Thread {
         }
         catch (InterruptedException e){}
         isBrown = true;
+        turnedBrown = true;
         panel.repaint();
 
         if (turnedBrown){
@@ -107,6 +108,7 @@ public class flower extends Thread {
                 sleep(DEAD_TIME);
             }
             catch (InterruptedException e){
+                e.printStackTrace();
             }
             isDead = true;
             panel.repaint();
