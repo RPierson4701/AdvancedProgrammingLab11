@@ -37,6 +37,7 @@ public class butterfly extends Thread{
             curLoc = new Point(panel.getWidth(), yStart);
         }
         System.out.println("Being created");
+        offScreen = false;
     }
 
     /**
@@ -119,6 +120,7 @@ public class butterfly extends Thread{
         }
         int yChange = ran.nextInt(-5,5);
         curLoc.translate(xChange, yChange);
+
     }
 
     /**

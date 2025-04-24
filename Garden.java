@@ -50,7 +50,7 @@ public class Garden extends MouseAdapter implements Runnable {
 						while (j < butterflies.size()){
 							butterfly b = butterflies.get(j);
 							int[] sCoords = f.stemBoundaries();
-							int[] fCoords = f.flowerBoundaries();
+							//int[] fCoords = f.flowerBoundaries();
 							if ((b.getPoint().x < sCoords[2] && b.getPoint().x > sCoords[0])){
 								if(b.getPoint().y < sCoords[3] && b.getPoint().y > sCoords[1]){
 									b.changeDir(b.getLeftDir());
@@ -68,9 +68,6 @@ public class Garden extends MouseAdapter implements Runnable {
 		
 			}
 		};
-
-		addButterflies();
-
 		frame.add(panel);
 		panel.addMouseListener(this);
 		// display the window we've created
@@ -95,6 +92,7 @@ public class Garden extends MouseAdapter implements Runnable {
 		list.add(newFlower);
 		newFlower.setPressed(true);
 		newFlower.start();
+		addButterflies();
 	}
 
 	@Override
