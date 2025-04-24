@@ -26,16 +26,26 @@ public class butterfly {
     private static final Random ran = new Random();
 
     public butterfly(Component panel){
-
+        this.panel = panel;
+        String pointStartDir = pickImage();
+        int yStart = panel.getHeight()/2 + ran.nextInt(-panel.getHeight()/4, panel.getHeight()/4);
+        if (pointStartDir.equals("leftButterfly")){
+            curLoc = new Point(0, yStart);
+        }
+        else {
+            curLoc = new Point(panel.getWidth(), yStart);
+        }
     }
 
-    public void pickImage(){
+    public String pickImage(){
         int pickDirection = ran.nextInt(2);
         if (pickDirection == 1){
             butterfly = toolkit.getImage(leftButterfly)
+            return leftButterfly;
         } 
         else {
             butterfly = toolkit.getImage(rightButterfly);
+            return rightButterfly;
         }
     }
 
@@ -52,7 +62,7 @@ public class butterfly {
     }
 
     public void run(){
-        
+
     }
 
 
