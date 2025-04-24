@@ -76,7 +76,7 @@ public class flower extends Thread {
 
         while (pressed){
             curHeight = curHeight + GROW_SPEED;
-            System.out.println("Height to grow to: " + curHeight);
+            //System.out.println("Height to grow to: " + curHeight);
             panel.repaint();
             try {
                 sleep (33);
