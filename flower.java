@@ -46,12 +46,12 @@ public class flower extends Thread {
         if (!isDead){
             //Stem Growing
             g.setColor(curStemColor);
-            g.fillRect((int) xValue, (int) startHeight, width, (int) curHeight);
+            g.fillRect((int) xValue, (int) startHeight - (int) curHeight, width, (int) curHeight);
 
             //Flower Growing
             if (isBudded && !isBrown){
                 g.setColor(curFlowerColor);
-                g.fillOval((int) (xValue - 11), (int) (curHeight - (diameter/2) + 7), diameter / 2, diameter / 2);
+                g.fillOval((int) (xValue - 11), (int) startHeight - (int) curHeight - (int) diameter / 4, diameter / 2, diameter / 2);
             }
         
             //Turning brown
@@ -82,6 +82,7 @@ public class flower extends Thread {
 
         while (pressed){
             curHeight = curHeight - GROW_SPEED;
+            System.out.println("Height to grow to: " + curHeight);
             panel.repaint();
             try {
                 sleep (33);
@@ -108,6 +109,7 @@ public class flower extends Thread {
             }
             catch (InterruptedException e){
             }
+
             isDead = true;
             panel.repaint();
         }
