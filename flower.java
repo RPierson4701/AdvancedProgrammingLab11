@@ -70,6 +70,20 @@ public class flower extends Thread {
         return isDead;
     }
 
+    public int[] stemBoundaries(){
+        int[] coords = {(int) xValue, (int) startHeight - (int) curHeight, width, (int) curHeight};
+        return coords;
+    }
+
+    public int[] flowerBoundaries(){
+        if (isBudded){
+            int[] coords = {(int) (xValue - 11), (int) startHeight - (int) curHeight - (int) diameter / 4, diameter / 2, diameter / 2};
+            return coords;
+        }
+        int[] noBud = {0,0,0,0};
+        return noBud;
+    }
+
     public void run(){
         Random ran = new Random();
         int brownTime = ran.nextInt(15000, 30000);
