@@ -1,4 +1,5 @@
 import java.awt.Component;
+import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
@@ -25,10 +26,10 @@ public class butterfly {
     private static final Random ran = new Random();
 
     public butterfly(Component panel){
-        
+
     }
 
-    public void picImage(){
+    public void pickImage(){
         int pickDirection = ran.nextInt(2);
         if (pickDirection == 1){
             butterfly = toolkit.getImage(leftButterfly)
@@ -37,4 +38,22 @@ public class butterfly {
             butterfly = toolkit.getImage(rightButterfly);
         }
     }
+
+    public boolean isOffScreen(){
+        return offScreen;
+    }
+
+    public boolean isNearFlower(){
+        return hitFlower;
+    }
+
+    public void paint(Graphics g){
+        
+    }
+
+    public void run(){
+        
+    }
+
+
 }
