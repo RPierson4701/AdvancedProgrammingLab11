@@ -44,6 +44,7 @@ public class Garden extends MouseAdapter implements Runnable {
 					flower f = list.get(i);
 					if (f.isDead()){
 						list.remove(i);
+						continue;
 					}
 					else {
 						int j = 0;

@@ -120,8 +120,11 @@ public class flower extends Thread {
             catch (InterruptedException e){
             }
 
-            isDead = true;
-            panel.repaint();
+            if (!isDead) {
+                isDead = true;
+                panel.repaint();
+            }
+            
         }
 
         panel.repaint();
