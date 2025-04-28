@@ -25,6 +25,7 @@ public class flower extends Thread {
     private boolean turnedBrown;
     private boolean pressed;
     
+    
 
 
     public flower(Component panel, double location){
@@ -39,7 +40,10 @@ public class flower extends Thread {
         this.curHeight =  30;
         this.turnedBrown = false;
         
+        
     }
+
+    
 
     public void paint(Graphics g){
 
