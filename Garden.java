@@ -21,7 +21,7 @@ import javax.swing.JPanel;
 public class Garden extends MouseAdapter implements Runnable {
 
     private JPanel panel;
-	private ArrayList<flower> list = new ArrayList<>();
+	public static ArrayList<flower> list = new ArrayList<>();
 	private ArrayList<butterfly> butterflies = new ArrayList<>();
 	private Random rng = new Random();
 
@@ -153,6 +153,12 @@ public class Garden extends MouseAdapter implements Runnable {
 		flower lastFlower = list.get(list.size() - 1);
     	lastFlower.setPressed(false);
 	}
+
+	
+
+
+
+
 
     public static void main(String args[]) {
 
