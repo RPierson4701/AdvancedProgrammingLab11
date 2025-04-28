@@ -23,6 +23,7 @@ public class Garden extends MouseAdapter implements Runnable {
     private JPanel panel;
 	private ArrayList<flower> list = new ArrayList<>();
 	private ArrayList<butterfly> butterflies = new ArrayList<>();
+	private Random rng = new Random();
 
     @Override
     public void run() {
@@ -92,15 +93,12 @@ public class Garden extends MouseAdapter implements Runnable {
     }
 
 	public void addButterflies(){
-			Random ran = new Random();
-			int ranNum = ran.nextInt(4);
-			while (ranNum > 0){
-				ranNum--;
+			
+				//spawns a butterfly
 				butterfly newb = new butterfly(panel);
 				butterflies.add(newb);
 				newb.start();
-				System.out.println("Butterfly created at: " + newb.getPoint());
-		}
+				
 	}
 
 	@Override
