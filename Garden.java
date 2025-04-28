@@ -47,25 +47,39 @@ public class Garden extends MouseAdapter implements Runnable {
 						continue;
 					}
 					else {
-						int j = 0;
-						while (j < butterflies.size()){
-							butterfly b = butterflies.get(j);
-							int[] sCoords = f.stemBoundaries();
+						//int j = 0;
+						//while (j < butterflies.size()){
+							//butterfly b = butterflies.get(j);
+							//int[] sCoords = f.stemBoundaries();
 							//int[] fCoords = f.flowerBoundaries();
-							if ((b.getPoint().x < sCoords[2] && b.getPoint().x > sCoords[0])){
-								if(b.getPoint().y < sCoords[3] && b.getPoint().y > sCoords[1]){
-									b.changeDir(b.getLeftDir());
-								}
-								b.paint(g);
-							}
-							j++;
+							//if ((b.getPoint().x < sCoords[2] && b.getPoint().x > sCoords[0])){
+								//if(b.getPoint().y < sCoords[3] && b.getPoint().y > sCoords[1]){
+									//b.changeDir(b.getLeftDir());
+								//}
+								//b.paint(g);
+							//}
+							//j++;
 						
-					}
+					//}
 					f.paint(g);
 				}
 				i++;
 
 			}
+
+						// int j = 0;
+						// while (j < butterflies.size()){
+						// 	butterfly b = butterflies.get(j);
+						// 	b.paint(g);
+						// 	j++;
+						// }
+						for(butterfly b : butterflies)
+						{
+							if(!b.isOffScreen())
+							{
+								b.paint(g);
+							}
+						}
 		
 			}
 		};
@@ -84,6 +98,8 @@ public class Garden extends MouseAdapter implements Runnable {
 				ranNum--;
 				butterfly newb = new butterfly(panel);
 				butterflies.add(newb);
+				newb.start();
+				System.out.println("Butterfly created at: " + newb.getPoint());
 		}
 	}
 
@@ -94,6 +110,7 @@ public class Garden extends MouseAdapter implements Runnable {
 		newFlower.setPressed(true);
 		newFlower.start();
 		addButterflies();
+
 	}
 
 	@Override
