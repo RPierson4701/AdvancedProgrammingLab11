@@ -11,7 +11,7 @@ import java.util.Random;
  */
 
 public class butterfly extends Thread{
-    final int speed = 10;
+    final int speed = 7;
     private static final String leftButterfly = "butterflyL.gif";
     private static final String rightButterfly = "butterflyR.gif";
     private static final int DELAY_TIME = 33;
@@ -26,34 +26,75 @@ public class butterfly extends Thread{
 
     private static final Random ran = new Random();
 
+    // public butterfly(Component panel){
+    //     this.panel = panel;
+    //     int yStart = panel.getHeight()/2 + ran.nextInt(-panel.getHeight()/4, panel.getHeight()/4);
+    //     pickImage();
+    //     if (leftDir){
+    //         curLoc = new Point(0, yStart);
+    //     }
+    //     else {
+    //         curLoc = new Point(panel.getWidth(), yStart);
+    //     }
+        
+    //     offScreen = false;
+    // }
+
+
     public butterfly(Component panel){
         this.panel = panel;
-        pickImage();
         int yStart = panel.getHeight()/2 + ran.nextInt(-panel.getHeight()/4, panel.getHeight()/4);
+        pickImage();  // This sets leftDir randomly
+        
+        // Set starting position based on direction
         if (leftDir){
-            curLoc = new Point(0, yStart);
+            curLoc = new Point(-50, yStart);  // Start slightly off-screen to the left
+            butterfly = toolkit.getImage(leftButterfly);
         }
         else {
-            curLoc = new Point(panel.getWidth(), yStart);
+            curLoc = new Point(panel.getWidth() + 50, yStart);  // Start slightly off-screen to the right
+            butterfly = toolkit.getImage(rightButterfly);
         }
-        System.out.println("Being created");
         offScreen = false;
     }
+    
+    public void pickImage(){
+        leftDir = ran.nextInt(2) == 0;  // Simplified random direction selection
+        if (leftDir){
+            butterfly = toolkit.getImage(leftButterfly);
+        } 
+        else {
+            butterfly = toolkit.getImage(rightButterfly);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * This method picks if the butterfly will come from the left or the right and uploads the photo. 
      */
-    public void pickImage(){
-        int pickDirection = ran.nextInt(2);
-        if (pickDirection == 1){
-            butterfly = toolkit.getImage(leftButterfly);
-            leftDir = true;
-        } 
-        else {
-            butterfly = toolkit.getImage(rightButterfly);
-            leftDir = false;
-        }
-    }
+    // public void pickImage(){
+    //     int pickDirection = ran.nextInt(2);
+    //     if (pickDirection == 0){
+    //         butterfly = toolkit.getImage(leftButterfly);
+    //         leftDir = true;
+    //     } 
+    //     else {
+    //         butterfly = toolkit.getImage(rightButterfly);
+    //         leftDir = false;
+    //     }
+    // }
 
     /**
      * THis method picks if the butterfly will come from the left or the right based on param. 
@@ -68,6 +109,7 @@ public class butterfly extends Thread{
             butterfly = toolkit.getImage(rightButterfly);
         }
     }
+
 
 
     /**
@@ -104,6 +146,7 @@ public class butterfly extends Thread{
     public void paint(Graphics g){
         if (!offScreen){
             g.drawImage(butterfly, curLoc.x, curLoc.y, null);
+            
         }
     }
 
@@ -113,14 +156,22 @@ public class butterfly extends Thread{
     public void nextPoint(){
         int xChange;
         if (leftDir){
-            xChange = ran.nextInt(-5, 0);
+            //move right if facing left
+            xChange = ran.nextInt(0, 5);
         }
         else {
-            xChange = ran.nextInt(0,5);
+            //move left since facing right
+            xChange = ran.nextInt(-5, 0);
         }
+        //moves it up and down
         int yChange = ran.nextInt(-5,5);
         curLoc.translate(xChange, yChange);
-
+    
+        //if it flies off screen make it disappear
+        if (curLoc.x < -100 || curLoc.x > panel.getWidth() + 100 || 
+            curLoc.y < -100 || curLoc.y > panel.getHeight() + 100) {
+            offScreen = true;
+        }
     }
 
     /**
