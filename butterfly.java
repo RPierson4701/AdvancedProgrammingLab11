@@ -23,6 +23,8 @@ public class butterfly extends Thread{
     private boolean hitFlower;
     private Image butterfly;
     private boolean leftDir;
+    private boolean bounced = false;
+    private int bounceDelay = 0;
 
     private static final Random ran = new Random();
 
@@ -56,6 +58,20 @@ public class butterfly extends Thread{
     }
 
 
+    public boolean hitStem(flower f){
+        int[] stemBounds = f.stemBoundaries();
+        int stemX = stemBounds[0];
+        int stemY = stemBounds[1];
+        int stemWidth = stemBounds[2];
+        int stemHeight = stemBounds[3];
+
+        int butterflyWidth = butterfly.getWidth(null);
+        int butterflyHeight = butterfly.getHeight(null);
+
+        // Check if the butterfly's current location intersects with the stem's rectangle
+        return curLoc.x < stemX + stemWidth && curLoc.x + butterflyWidth > stemX && curLoc.y < stemY + stemHeight && curLoc.y + butterflyHeight > stemY;
+    }
+
     /**
      * This method picks if the butterfly will come from the left or the right and uploads the photo. 
      */
@@ -75,6 +91,28 @@ public class butterfly extends Thread{
         }
     }
 
+    /**
+     * method to change dirrection
+     */
+    public void bounce()
+    {
+        if(!bounced){
+            leftDir = !leftDir;
+
+            if(leftDir)
+            {
+                butterfly = toolkit.getImage(rightButterfly);
+            }
+            else
+            {
+                butterfly = toolkit.getImage(leftButterfly);
+            }
+        }
+    
+        bounced = true;
+        bounceDelay = 10;
+
+    }
 
     /**
      * THis method picks if the butterfly will come from the left or the right based on param. 
@@ -116,7 +154,7 @@ public class butterfly extends Thread{
      * @return Returns true if we are too close to a flower, false otherwise.
      */
     public void nearFlower(boolean check){
-        this.hitFlower = check;
+       this.hitFlower = check;
     }
 
     /**
@@ -169,10 +207,27 @@ public class butterfly extends Thread{
     @Override
     public void run(){
         while (!offScreen){
-            if (hitFlower){
-                leftDir = changeDir(leftDir);
-                hitFlower = false;
+            for(flower f : Garden.list)
+            {
+                if(hitStem(f))
+                {
+                    bounce();
+                    break;
+                }
             }
+
+            if(bounced)
+            {
+                bounceDelay--;
+                if(bounceDelay <= 0)
+                {
+                    bounced = false;
+                }
+            }
+            //if (hitFlower){
+            //    leftDir = changeDir(leftDir);
+            //    hitFlower = false;
+            //}
             try{
                 sleep(DELAY_TIME);
             }
