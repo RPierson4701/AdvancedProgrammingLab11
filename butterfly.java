@@ -44,12 +44,12 @@ public class butterfly extends Thread{
         if (leftDir){
             //starts at left
             curLoc = new Point(-20, yStart);  
-            butterfly = toolkit.getImage(leftButterfly);
+            butterfly = toolkit.getImage(rightButterfly);
         }
         else {
             //starts at right
             curLoc = new Point(panel.getWidth() + 20, yStart);  
-            butterfly = toolkit.getImage(rightButterfly);
+            butterfly = toolkit.getImage(leftButterfly);
         }
         //it starts on screen
         offScreen = false;
