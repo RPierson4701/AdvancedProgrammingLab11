@@ -89,8 +89,45 @@ public class Garden extends MouseAdapter implements Runnable {
 		// display the window we've created
 		frame.pack();
 		frame.setVisible(true);
+		randomButterflies();
 
     }
+
+	/**
+	 * method to randomly create a butterfly every 3-6 seconds as long as a flower is present
+	 * 
+	 */
+	public void randomButterflies() {
+        // Create a new thread to periodically spawn butterflies
+        Thread randomSpawner = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    try {
+                        // Sleep for a random time between 3 and 6 seconds
+                        int randomSleepTime = 3000 + rng.nextInt(3000);
+						
+                        Thread.sleep(randomSleepTime);
+
+                        // Add butterflies after the sleep
+						if(!list.isEmpty())
+						{
+							addButterflies();
+						}
+                        
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+        randomSpawner.start(); // Start the thread
+    }
+
+
+
+
+
 
 	public void addButterflies(){
 			
@@ -107,7 +144,7 @@ public class Garden extends MouseAdapter implements Runnable {
 		list.add(newFlower);
 		newFlower.setPressed(true);
 		newFlower.start();
-		addButterflies();
+		//addButterflies();
 
 	}
 
