@@ -4,7 +4,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Random;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -14,20 +13,25 @@ import javax.swing.JPanel;
  * Starter Code for Lab 11
  * 
  * @author Ira Goldstein
+ * @author R.Pierson, C.Fisher, B.Antoniuk
  * @version Spring 2025
  */
-
-
 public class Garden extends MouseAdapter implements Runnable {
 
+	//sets up variables
     private JPanel panel;
 	public static ArrayList<flower> list = new ArrayList<>();
 	private ArrayList<butterfly> butterflies = new ArrayList<>();
 	private Random rng = new Random();
 
+
+	/**
+	 * run method for implements Runnable
+	 */
     @Override
     public void run() {
 
+		//creates Jframe
 		JFrame.setDefaultLookAndFeelDecorated(true);
 		JFrame frame = new JFrame("Garden");
 		frame.setPreferredSize(new Dimension(800, 800));
@@ -41,6 +45,8 @@ public class Garden extends MouseAdapter implements Runnable {
 				// overriding in JPanel
 				super.paintComponent(g);
 				int i = 0;
+
+				//check if flowers need to be removed
 				while (i < list.size()){
 					flower f = list.get(i);
 					if (f.isDead()){
@@ -48,39 +54,21 @@ public class Garden extends MouseAdapter implements Runnable {
 						continue;
 					}
 					else {
-						//int j = 0;
-						//while (j < butterflies.size()){
-							//butterfly b = butterflies.get(j);
-							//int[] sCoords = f.stemBoundaries();
-							//int[] fCoords = f.flowerBoundaries();
-							//if ((b.getPoint().x < sCoords[2] && b.getPoint().x > sCoords[0])){
-								//if(b.getPoint().y < sCoords[3] && b.getPoint().y > sCoords[1]){
-									//b.changeDir(b.getLeftDir());
-								//}
-								//b.paint(g);
-							//}
-							//j++;
-						
-					//}
+					//paint the flower
 					f.paint(g);
 				}
 				i++;
 
 			}
 
-						// int j = 0;
-						// while (j < butterflies.size()){
-						// 	butterfly b = butterflies.get(j);
-						// 	b.paint(g);
-						// 	j++;
-						// }
-						for(butterfly b : butterflies)
-						{
-							if(!b.isOffScreen())
-							{
-								b.paint(g);
-							}
-						}
+			//loop to remove butterflies that have flown off the screen
+			for(butterfly b : butterflies)
+			{
+				if(!b.isOffScreen())
+				{
+					b.paint(g);
+				}
+			}
 		
 			}
 		};
@@ -90,7 +78,6 @@ public class Garden extends MouseAdapter implements Runnable {
 		frame.pack();
 		frame.setVisible(true);
 		randomButterflies();
-
     }
 
 	/**
@@ -121,45 +108,58 @@ public class Garden extends MouseAdapter implements Runnable {
                 }
             }
         });
-        randomSpawner.start(); // Start the thread
+		// Start the thread
+        randomSpawner.start();
     }
 
 
 
-
-
-
+	/**
+	 * method to add and start a new butterfly
+	 */
 	public void addButterflies(){
 			
 				//spawns a butterfly
 				butterfly newb = new butterfly(panel);
 				butterflies.add(newb);
 				newb.start();
-				
 	}
 
+
+	/**
+	 * Method from MouseAdapter to track if a press has been made
+	 * 
+	 * @param e the mouse event for this method the mouse being pressed
+	 */
 	@Override
 	public void mousePressed(MouseEvent e){
+		//if mouse is pressed add and start a new flower at the x coordinate of the press
 		flower newFlower = new flower(panel, e.getPoint().x);
 		list.add(newFlower);
 		newFlower.setPressed(true);
 		newFlower.start();
-		//addButterflies();
-
 	}
 
+
+	/**
+	 * Method from MouseAdapter to track if the mouse has been released
+	 * 
+	 * @param e the mouse event for this method the mouse being released
+	 */
 	@Override
 	public void mouseReleased(MouseEvent e){
+		//for the last flower or most recently being made
+		//when mouse is released stop growwing
 		flower lastFlower = list.get(list.size() - 1);
     	lastFlower.setPressed(false);
 	}
 
-	
 
-
-
-
-
+	/**
+ 	* Main method to run program
+	*
+ 	* @param args command line arguments not used for this program
+ 	*/
     public static void main(String args[]) {
 
         javax.swing.SwingUtilities.invokeLater(new Garden());
