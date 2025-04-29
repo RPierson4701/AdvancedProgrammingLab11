@@ -73,16 +73,31 @@ public class butterfly extends Thread{
     }
 
 
-    public boolean hitFlowerBoundingBox(flower f) {
-        // Get the bounding box of the flower's top circle (flower head)
-        int[] box = f.flowerBoundingBox(); // Returns {x, y, width, height}
-        int boxX = box[0];
-        int boxY = box[1];
-        int boxWidth = box[2];
-        int boxHeight = box[3];
-    
+    public boolean hitFlower(flower f) {
         
-        return curLoc.x >= boxX && curLoc.x <= boxX + boxWidth && curLoc.y >= boxY && curLoc.y <= boxY + boxHeight;
+        int flowerCenterX = (int) f.xValue - 30;
+        int flowerCenterY = (int) panel.getHeight() - (int) f.curHeight - (int) f.diameter / 2;
+        int radius = f.diameter / 2;
+        int offset = 20;
+
+        
+        for (int i = 0; i < 4; i++) {
+            int angle = 90 * i;
+            double rad = Math.toRadians(angle);
+            int offsetX = (int) (Math.cos(rad) * offset);
+            int offsetY = (int) (Math.sin(rad) * offset);
+
+           
+            int petalX = flowerCenterX + offsetX + 19;
+            int petalY = flowerCenterY + offsetY;
+
+            
+            if (Math.pow(curLoc.x - petalX, 2) + Math.pow(curLoc.y - petalY, 2) <= Math.pow(radius, 2)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
@@ -230,7 +245,7 @@ public class butterfly extends Thread{
         while (!offScreen){
             for(flower f : Garden.list)
             {
-                if(hitStem(f) || hitFlowerBoundingBox(f))
+                if(hitStem(f) || hitFlower(f))
                 {
                     bounce();
                     break;
