@@ -55,7 +55,24 @@ public class flower extends Thread {
             //Flower Growing
             if (isBudded){
                 g.setColor(curFlowerColor);
-                g.fillOval((int) xValue - 30, (int) panel.getHeight() - (int) curHeight - (int) diameter / 2, diameter, diameter);
+
+            // The position for the center of the flower
+            int centerX = (int) xValue - 30;
+            int centerY = (int) panel.getHeight() - (int) curHeight - (int) diameter / 2;
+
+            // Adjust the overlap for the circles
+            int offset = 20;
+
+            // Draw 4 overlapping circles at 90-degree intervals
+            for (int i = 0; i < 4; i++) {
+                int angle = 90 * i;
+                double rad = Math.toRadians(angle);
+                int offsetX = (int) (Math.cos(rad) * offset);
+                int offsetY = (int) (Math.sin(rad) * offset);
+
+                // Draw each circle with its own offset
+                g.fillOval(centerX + offsetX + 19, centerY + offsetY, diameter / 2, diameter / 2);
+            }
             }
         }
         
