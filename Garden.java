@@ -38,6 +38,12 @@ public class Garden extends MouseAdapter implements Runnable {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		// JPanel with a paintComponent method
 		panel = new JPanel() {
+
+			/**
+			 * paint component method used to paint your picture
+			 * 
+			 * @param g graphics object to do the painting
+			 */
 			@Override
 			public void paintComponent(Graphics g) {
 
@@ -87,6 +93,11 @@ public class Garden extends MouseAdapter implements Runnable {
 	public void randomButterflies() {
         // Create a new thread to periodically spawn butterflies
         Thread randomSpawner = new Thread(new Runnable() {
+
+			/**
+			 * Run for the butterfly randomizer thread
+			 * 
+			 */
             @Override
             public void run() {
                 while (true) {
