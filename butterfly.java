@@ -72,6 +72,27 @@ public class butterfly extends Thread{
         return curLoc.x < stemX + stemWidth && curLoc.x + butterflyWidth > stemX && curLoc.y < stemY + stemHeight && curLoc.y + butterflyHeight > stemY;
     }
 
+
+    public boolean hitFlowerBoundingBox(flower f) {
+        // Get the bounding box of the flower's top circle (flower head)
+        int[] box = f.flowerBoundingBox(); // Returns {x, y, width, height}
+        int boxX = box[0];
+        int boxY = box[1];
+        int boxWidth = box[2];
+        int boxHeight = box[3];
+    
+        
+        return curLoc.x >= boxX && curLoc.x <= boxX + boxWidth && curLoc.y >= boxY && curLoc.y <= boxY + boxHeight;
+    }
+
+
+
+
+
+
+
+
+
     /**
      * This method picks if the butterfly will come from the left or the right and uploads the photo. 
      */
@@ -209,7 +230,7 @@ public class butterfly extends Thread{
         while (!offScreen){
             for(flower f : Garden.list)
             {
-                if(hitStem(f))
+                if(hitStem(f) || hitFlowerBoundingBox(f))
                 {
                     bounce();
                     break;
