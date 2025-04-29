@@ -11,12 +11,15 @@ import java.util.Random;
  */
 
 public class butterfly extends Thread{
+    //class variables
     final int speed = 7;
     private static final String leftButterfly = "butterflyL.gif";
     private static final String rightButterfly = "butterflyR.gif";
     private static final int DELAY_TIME = 33;
     private static Toolkit toolkit = Toolkit.getDefaultToolkit();
+    private static final Random ran = new Random();
 
+    //instance variables
     private Component panel;
     private Point curLoc;
     private boolean offScreen;
@@ -26,7 +29,7 @@ public class butterfly extends Thread{
     private boolean bounced = false;
     private int bounceDelay = 0;
 
-    private static final Random ran = new Random();
+    
 
    
 
@@ -58,13 +61,21 @@ public class butterfly extends Thread{
     }
 
 
+    /**
+     * Method to see if you are in contact with a stem
+     * 
+     * @param f the flower to check if we are hitting
+     * @return if the stem is being hit on not
+     */
     public boolean hitStem(flower f){
+        //gets stem bounds
         int[] stemBounds = f.stemBoundaries();
         int stemX = stemBounds[0];
         int stemY = stemBounds[1];
         int stemWidth = stemBounds[2];
         int stemHeight = stemBounds[3];
 
+        //gets butterfly position
         int butterflyWidth = butterfly.getWidth(null);
         int butterflyHeight = butterfly.getHeight(null);
 
@@ -73,14 +84,22 @@ public class butterfly extends Thread{
     }
 
 
+    /**
+     * Method to see if you are in contact with any part of the flower head
+     * 
+     * @param f the flower to check if we are hitting
+     * @return if the flower head is being hit on not
+     */
     public boolean hitFlower(flower f) {
         
+        //gets flower head coordinates
         int flowerCenterX = (int) f.xValue - 30;
         int flowerCenterY = (int) panel.getHeight() - (int) f.curHeight - (int) f.diameter / 2;
         int radius = f.diameter / 2;
         int offset = 20;
 
         
+        //loop to check each flower petal
         for (int i = 0; i < 4; i++) {
             int angle = 90 * i;
             double rad = Math.toRadians(angle);
@@ -91,20 +110,15 @@ public class butterfly extends Thread{
             int petalX = flowerCenterX + offsetX + 19;
             int petalY = flowerCenterY + offsetY;
 
-            
+            //if the butterfly is hitting the flower return true
             if (Math.pow(curLoc.x - petalX, 2) + Math.pow(curLoc.y - petalY, 2) <= Math.pow(radius, 2)) {
                 return true;
             }
         }
 
+        //if you are here its not hitting anything so return false
         return false;
     }
-
-
-
-
-
-
 
 
 
@@ -127,14 +141,18 @@ public class butterfly extends Thread{
         }
     }
 
+
     /**
      * method to change dirrection
      */
     public void bounce()
     {
+        //if it has bounced
         if(!bounced){
+            //switch dirrection
             leftDir = !leftDir;
 
+            //swap image dirrection
             if(leftDir)
             {
                 butterfly = toolkit.getImage(rightButterfly);
@@ -145,21 +163,27 @@ public class butterfly extends Thread{
             }
         }
     
+        //set bounced to true and add a delay for the next bounce
+        //(fixes a problem of butterflies forcing their way through the flower)
         bounced = true;
         bounceDelay = 10;
 
     }
+
 
     /**
      * THis method picks if the butterfly will come from the left or the right based on param. 
      * @param leftDir true if we should come from the left. 
      */
     public void pickImage(boolean leftDir){
+        //picks the corresponding image for the dirrection
         this.leftDir = leftDir;
         if (leftDir){
+            
             butterfly = toolkit.getImage(leftButterfly);
         } 
         else {
+            
             butterfly = toolkit.getImage(rightButterfly);
         }
     }
@@ -174,6 +198,11 @@ public class butterfly extends Thread{
         return offScreen;
     }
 
+
+    /**
+     * This method checks if our butterfly is facing left
+     * @return Returns true if the butterfly is facing left
+     */
     public boolean getLeftDir(){
         return leftDir;
     }
@@ -228,30 +257,28 @@ public class butterfly extends Thread{
         }
     }
 
-    /**
-     * Helper method to change the direction.
-     * @param leftDir True if the butterfly comes in from the left currently.
-     * @return
-     */
-    public boolean changeDir(boolean leftDir){
-        if (leftDir){
-            return false;
-        }
-        return true;
-    }
 
+    /**
+     * Functionality when the butterfly thread is run
+     * 
+     */
     @Override
     public void run(){
+        //butterfly is on the screen
         while (!offScreen){
+
+            //check if you have hit any part of any of the flowers
             for(flower f : Garden.list)
             {
                 if(hitStem(f) || hitFlower(f))
                 {
+                    //if you have bounce off
                     bounce();
                     break;
                 }
             }
 
+            //if we bounced delay before next bounce then reset bounced variable
             if(bounced)
             {
                 bounceDelay--;
@@ -260,10 +287,8 @@ public class butterfly extends Thread{
                     bounced = false;
                 }
             }
-            //if (hitFlower){
-            //    leftDir = changeDir(leftDir);
-            //    hitFlower = false;
-            //}
+
+
             try{
                 sleep(DELAY_TIME);
             }
@@ -274,6 +299,4 @@ public class butterfly extends Thread{
 
         panel.repaint();
     }
-
-
 }
