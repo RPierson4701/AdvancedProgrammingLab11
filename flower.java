@@ -1,18 +1,19 @@
 import java.awt.*;
-import java.awt.Graphics.*;
 import java.util.Random;
 
 /**
  * @author R.Pierson, C. Fisher, B. Antoniuk
  * @version 4/23/2025
  */
-
 public class flower extends Thread {
+
+    //class variables
     final static int width = 20;
     final static int diameter = 80;
     final static int DEAD_TIME = 2000;
     final static int GROW_SPEED = 10;
 
+    //instance variables
     private Component panel;
     public double xValue;
     private boolean isBudded;
@@ -27,7 +28,12 @@ public class flower extends Thread {
     
     
 
-
+    /**
+     * Constructor to create the flower object and initialize its variables
+     * 
+     * @param panel the Jpanel to place the flower on
+     * @param location the spot to make the flower
+     */
     public flower(Component panel, double location){
         this.xValue = location;
         this.panel = panel;
@@ -39,20 +45,23 @@ public class flower extends Thread {
         this.startHeight = panel.getHeight();
         this.curHeight =  30;
         this.turnedBrown = false;
-        
-        
     }
 
     
 
+    /**
+     * paint method for painting proper objects in proper positions
+     * 
+     * @param g graphics object to draw
+     */
     public void paint(Graphics g){
 
         if (!isDead){
-            //Stem Growing
+            //If not dead paint the step
             g.setColor(curStemColor);
             g.fillRect((int) xValue, (int) panel.getHeight() - (int) curHeight, width, (int) curHeight);
 
-            //Flower Growing
+            //If the flower is budded or done growing draw the flower 
             if (isBudded){
                 g.setColor(curFlowerColor);
 
@@ -79,49 +88,83 @@ public class flower extends Thread {
         
     }
 
+
+    /**
+     * Method to return if the flower is budded
+     * 
+     * @return boolean if it is budded
+     */
     public boolean isBudded(){
         return isBudded;
     }
 
+
+    /**
+     * Method to return if the flower is brown
+     * 
+     * @return boolean if it is brown
+     */
     public boolean isBrown(){
         return isBrown;
     }
 
+
+    /**
+     * Method to return if the flower is dead
+     * 
+     * @return boolean if it is dead
+     */
     public boolean isDead(){
         return isDead;
     }
 
-    public int[] stemBoundaries(){
+
+    /**
+     * Stores boudaries for the stem
+     * 
+     * @return int[] the array containing the stem boundaries
+     */
+    public int[] stemBoundaries()
+    {
+        //stores the boundaries of the stem in an int array
         int[] coords = {(int) xValue, (int) startHeight - (int) curHeight, width, (int) curHeight};
         return coords;
     }
 
-    public int[] flowerBoundingBox() {
-        // Returns the x, y, width, height of the bounding box of the flower's circle (flower head)
-        int boxX = (int) (xValue - diameter / 2);
-        int boxY = (int) (panel.getHeight() - curHeight - diameter / 2);
-        int boxWidth = diameter;
-        int boxHeight = diameter;
-        return new int[]{boxX, boxY, boxWidth, boxHeight};
-    }
 
 
+    /**
+     * Stores boudaries for the flower head
+     * 
+     * @return int[] the array containing the flower head boundaries
+     */
     public int[] flowerBoundaries(){
+        //make sure you have a flower head
         if (isBudded){
+            //store the boundarues and return
             int[] coords = {(int) (xValue - 11), (int) startHeight - (int) curHeight - (int) diameter / 4, diameter / 2, diameter / 2};
             return coords;
         }
+
+        //otherwise there are no boundaries
         int[] noBud = {0,0,0,0};
         return noBud;
     }
 
+
+    /**
+     * Run method for the flower threads
+     * 
+     */
     public void run(){
+        //set a random time between 15 and 30 seconds 
         Random ran = new Random();
         int brownTime = ran.nextInt(15000, 30000);
 
+        //while pressed so we know we want to keep growing
         while (pressed){
+            //keep growing
             curHeight = curHeight + GROW_SPEED;
-            //System.out.println("Height to grow to: " + curHeight);
             panel.repaint();
             try {
                 sleep (25);
@@ -131,6 +174,7 @@ public class flower extends Thread {
             
         }
 
+        //after we are done growing, bud
         this.isBudded = true;
         panel.repaint();
 
@@ -138,6 +182,8 @@ public class flower extends Thread {
             sleep(brownTime);
         }
         catch (InterruptedException e){}
+
+        //when we are brown, turn brown
         isBrown = true;
         curStemColor = (new Color(102, 51, 0));
         curFlowerColor = (new Color(102, 51, 0));
@@ -151,26 +197,40 @@ public class flower extends Thread {
             catch (InterruptedException e){
             }
 
+            //not dead yet
             if (!isDead) {
                 isDead = true;
                 panel.repaint();
-            }
-            
+            }  
         }
-
+        
+        //dead
         panel.repaint();
 
     }
 
+    /**
+     * Set method for communicating with the garden to keep growing a flower
+     * 
+     * @param pressed if the mouse is pressed
+     */
     public void setPressed(boolean pressed){
         this.pressed = pressed;
     }
 
+
+    /**
+     * Generates a random color
+     * 
+     * @return The color generated
+     */
     private Color getRanColor(){
         Random ran = new Random();
+        //uses random to get rgb values
         int rVal = ran.nextInt(256);
         int gVal = ran.nextInt(256);
         int bVal = ran.nextInt(256);
+        //returns the color
         return (new Color(rVal, gVal, bVal));
     }
 }
