@@ -14,13 +14,13 @@ public class flower extends Thread {
     final static int GROW_SPEED = 10;
 
     private Component panel;
-    private double xValue;
+    public double xValue;
     private boolean isBudded;
     private boolean isBrown;
     private boolean isDead;
     private Color curFlowerColor;
     private Color curStemColor;
-    private double curHeight;
+    public double curHeight;
     private double startHeight;
     private boolean turnedBrown;
     private boolean pressed;
@@ -72,7 +72,7 @@ public class flower extends Thread {
 
                 // Draw each circle with its own offset
                 g.fillOval(centerX + offsetX + 19, centerY + offsetY, diameter / 2, diameter / 2);
-            }
+                }
             }
         }
         
