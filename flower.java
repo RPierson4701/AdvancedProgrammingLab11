@@ -55,7 +55,7 @@ public class flower extends Thread {
             //Flower Growing
             if (isBudded){
                 g.setColor(curFlowerColor);
-                g.fillOval((int) (xValue - 11), (int) panel.getHeight() - (int) curHeight - (int) diameter / 4, diameter / 2, diameter / 2);
+                g.fillOval((int) xValue - 30, (int) panel.getHeight() - (int) curHeight - (int) diameter / 2, diameter, diameter);
             }
         }
         
@@ -78,6 +78,16 @@ public class flower extends Thread {
         int[] coords = {(int) xValue, (int) startHeight - (int) curHeight, width, (int) curHeight};
         return coords;
     }
+
+    public int[] flowerBoundingBox() {
+        // Returns the x, y, width, height of the bounding box of the flower's circle (flower head)
+        int boxX = (int) (xValue - diameter / 2);
+        int boxY = (int) (panel.getHeight() - curHeight - diameter / 2);
+        int boxWidth = diameter;
+        int boxHeight = diameter;
+        return new int[]{boxX, boxY, boxWidth, boxHeight};
+    }
+
 
     public int[] flowerBoundaries(){
         if (isBudded){
